@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AquaBlue | Piscina y Club Acuático</title>
+    <style>
+        /* Variables de color y estilos base */
+        :root {
+            --primary: #0077b6;
+            --secondary: #00b4d8;
+            --light: #caf0f8;
+            --dark: #03045e;
+            --white: #ffffff;
+            --gray: #f4f7f6;
+            --text: #333333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* Navegación */
+        header {
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            max-width: 1100px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* Sección Hero (Portada) */
+        .hero {
+            background: linear-gradient(rgba(3, 4, 94, 0.6), rgba(0, 119, 182, 0.6)),
+                        url('https://unsplash.com') center/cover no-repeat;
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--white);
+            padding: 0 1rem;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            background: var(--secondary);
+            color: var(--white);
+            padding: 0.8rem 2rem;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: background 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: var(--primary);
+        }
+
+        /* Contenedor general */
+        section {
+            padding: 4rem 2rem;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        h2 {
+            text-align: center;
+            color: var(--dark);
+            font-size: 2.2rem;
+            margin-bottom: 2.5rem;
+        }
+
+        /* Servicios */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--gray);
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        /* Tarifas y Horarios */
+        .info-bg {
+            background: var(--light);
+            max-width: 100%;
+        }
+
+        .table-container {
+            max-width: 800px;
+            margin: auto;
+            background: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        /* Formulario de Contacto / Reserva */
+        form {
+            max-width: 600px;
+            margin: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        input, select, textarea {
+            padding: 0.8rem;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        /* Pie de página */
+        footer {
+            background: var(--dark);
+            color: var(--white);
+            text-align: center;
+            padding: 2rem 1rem;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 2rem; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Barra de navegación -->
+    <header>
+        <nav>
+            <div class="logo">Aqua<span>Blue</span></div>
+            <ul class="nav-links">
+                <li><a href="#servicios">Instalaciones</a></li>
+                <li><a href="#tarifas">Horarios y Tarifas</a></li>
+                <li><a href="#reservas">Reservar</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Portada -->
+    <div class="hero">
+        <h1>Disfruta del agua todo el año</h1>
+        <p>Piscina climatizada, zonas verdes, cursos de natación y espacio de relax para toda la familia.</p>
+        <a href="#reservas" class="btn">Reserva tu entrada</a>
+    </div>
+
+    <!-- Sección de Instalaciones y Servicios -->
+    <section id="servicios">
+        <h2>Nuestras Instalaciones</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>🏊‍♂️ Piscina Olímpica</h3>
+                <p>8 calles de 50 metros con temperatura controlada a 27 °C para entrenamiento y nado libre.</p>
+            </div>
+            <div class="card">
+                <h3>☀️ Zona Solárium y Jardín</h3>
+                <p>Amplia zona de césped natural con tumbonas, sombrillas y cafetería al aire libre.</p>
+            </div>
+            <div class="card">
+                <h3>👶 Piscina Infantil</h3>
+                <p>Área poco profunda y segura con juegos de agua pensada para los más pequeños.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Horarios y Tarifas -->
+    <section id="tarifas" class="info-bg">
+        <h2>Horarios y Tarifas</h2>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Modalidad</th>
+                        <th>Horario</th>
+                        <th>Precio</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Entrada General (Día completo)</td>
+                        <td>Lunes a Domingo: 08:00 - 21:00</td>
+                        <td>8,00 €</td>
+                    </tr>
+                    <tr>
+                        <td>Entrada Infantil / Senior</td>
+                        <td>Lunes a Domingo: 08:00 - 21:00</td>
+                        <td>5,00 €</td>
+                    </tr>
+                    <tr>
+                        <td>Bono Mensual Nado Libre</td>
+                        <td>Acceso ilimitado</td>
+                        <td>45,00 €</td>
+                    </tr>
+                    <tr>
+                        <td>Clases de Natación</td>
+                        <td>Martes y Jueves: 17:00 - 19:00</td>
+                        <td>35,00 € / mes</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Sección de Reservas -->
+    <section id="reservas">
+        <h2>Reserva tu Entrada o Clase</h2>
+        <form onsubmit="alert('¡Solicitud enviada! Nos pondremos en contacto contigo pronto.'); return false;">
+            <input type="text" placeholder="Nombre completo" required>
+            <input type="email" placeholder="Correo electrónico" required>
+            <select required>
+                <option value="">Selecciona una opción...</option>
+                <option value="general">Entrada General</option>
+                <option value="bono">Bono Mensual</option>
+                <option value="clases">Clases de Natación</option>
+            </select>
+            <input type="date" required>
+            <textarea rows="4" placeholder="Comentarios adicionales (opcional)"></textarea>
+            <button type="submit" class="btn">Confirmar Reserva</button>
+        </form>
+    </section>
+
+    <!-- Pie de página -->
+    <footer>
+        <p>© 2026 AquaBlue Club Acuático. Todos los derechos reservados.</p>
+        <p>Calle del Agua, 123 · Teléfono: +34 900 123 456</p>
+    </footer>
+
+</body>
+</html>
